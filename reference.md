@@ -35,7 +35,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .account
         .get_usage(
@@ -117,13 +117,13 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .currencies
         .convert(
             &"EUR".to_string(),
             &"USD".to_string(),
-            &ConvertQueryRequest2 {
+            &CurrenciesConvertQueryRequest {
                 amount: Some(1000.0),
                 precision: Some(2),
             },
@@ -216,11 +216,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .currencies
         .get_quotes(
-            &GetQuotesQueryRequest5 {
+            &CurrenciesGetQuotesQueryRequest {
                 symbols: "EURUSD,GBPUSD".to_string(),
                 precision: Some(4),
             },
@@ -297,11 +297,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .currencies
         .get_quote(
-            &GetQuoteQueryRequest5 {
+            &CurrenciesGetQuoteQueryRequest {
                 symbol: "EURUSD".to_string(),
                 precision: Some(4),
             },
@@ -378,11 +378,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .currencies
         .get_symbols(
-            &GetSymbolsQueryRequest5 {
+            &CurrenciesGetSymbolsQueryRequest {
                 size: None,
                 mode: None,
                 r#type: None,
@@ -486,11 +486,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .currencies
         .get_insights(
-            &GetInsightsQueryRequest5 {
+            &CurrenciesGetInsightsQueryRequest {
                 cursor: None,
                 size: None,
             },
@@ -567,12 +567,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .currencies
         .get_historical_ohlc(
             &"EURUSD".to_string(),
-            &GetHistoricalOhlcQueryRequest5 {
+            &CurrenciesGetHistoricalOhlcQueryRequest {
                 resolution: HistoricalDataResolution::Value86400,
                 start: 1797206400,
                 end: 1797552000,
@@ -666,12 +666,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .currencies
         .get_historical_ticks(
             &"EURUSD".to_string(),
-            &GetHistoricalTicksQueryRequest5 {
+            &CurrenciesGetHistoricalTicksQueryRequest {
                 start: 1797345000,
                 end: 1797345060,
                 cursor: None,
@@ -775,13 +775,13 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .crypto
         .convert(
             &"from".to_string(),
             &"to".to_string(),
-            &ConvertQueryRequest2 {
+            &CryptoConvertQueryRequest {
                 amount: None,
                 precision: None,
             },
@@ -874,7 +874,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client.crypto.get_exchanges(None).await;
 }
 ```
@@ -923,11 +923,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .crypto
         .get_quotes(
-            &GetQuotesQueryRequest5 {
+            &CryptoGetQuotesQueryRequest {
                 symbols: "BTCUSD,SOLUSD".to_string(),
                 precision: Some(2),
             },
@@ -1004,11 +1004,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .crypto
         .get_quote(
-            &GetQuoteQueryRequest5 {
+            &CryptoGetQuoteQueryRequest {
                 symbol: "BTCUSD".to_string(),
                 precision: Some(2),
             },
@@ -1085,11 +1085,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .crypto
         .get_symbols(
-            &GetSymbolsQueryRequest5 {
+            &CryptoGetSymbolsQueryRequest {
                 size: None,
                 mode: None,
                 r#type: None,
@@ -1193,11 +1193,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .crypto
         .get_insights(
-            &GetInsightsQueryRequest5 {
+            &CryptoGetInsightsQueryRequest {
                 cursor: None,
                 size: None,
             },
@@ -1274,12 +1274,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .crypto
         .get_historical_ohlc(
             &"BTCUSD".to_string(),
-            &GetHistoricalOhlcQueryRequest5 {
+            &CryptoGetHistoricalOhlcQueryRequest {
                 resolution: HistoricalDataResolution::Value86400,
                 start: 1797206400,
                 end: 1797552000,
@@ -1373,12 +1373,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .crypto
         .get_historical_ticks(
             &"BTCUSD".to_string(),
-            &GetHistoricalTicksQueryRequest5 {
+            &CryptoGetHistoricalTicksQueryRequest {
                 start: 1797345000,
                 end: 1797345060,
                 cursor: None,
@@ -1482,11 +1482,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .indices
         .get_quotes(
-            &GetQuotesQueryRequest5 {
+            &IndicesGetQuotesQueryRequest {
                 symbols: "SP500,NAS100".to_string(),
                 precision: Some(2),
             },
@@ -1563,11 +1563,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .indices
         .get_quote(
-            &GetQuoteQueryRequest5 {
+            &IndicesGetQuoteQueryRequest {
                 symbol: "SP500".to_string(),
                 precision: Some(2),
             },
@@ -1644,11 +1644,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .indices
         .get_symbols(
-            &GetSymbolsQueryRequest5 {
+            &IndicesGetSymbolsQueryRequest {
                 size: None,
                 mode: None,
                 r#type: None,
@@ -1752,11 +1752,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .indices
         .get_insights(
-            &GetInsightsQueryRequest5 {
+            &IndicesGetInsightsQueryRequest {
                 cursor: None,
                 size: None,
             },
@@ -1833,12 +1833,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .indices
         .get_historical_ohlc(
             &"SP500".to_string(),
-            &GetHistoricalOhlcQueryRequest5 {
+            &IndicesGetHistoricalOhlcQueryRequest {
                 resolution: HistoricalDataResolution::Value86400,
                 start: 1797206400,
                 end: 1797552000,
@@ -1932,12 +1932,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .indices
         .get_historical_ticks(
             &"SP500".to_string(),
-            &GetHistoricalTicksQueryRequest5 {
+            &IndicesGetHistoricalTicksQueryRequest {
                 start: 1797345000,
                 end: 1797345060,
                 cursor: None,
@@ -2041,11 +2041,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_quotes(
-            &GetQuotesQueryRequest5 {
+            &StocksGetQuotesQueryRequest {
                 symbols: "AAPL,MSFT".to_string(),
                 precision: Some(2),
             },
@@ -2122,11 +2122,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_quote(
-            &GetQuoteQueryRequest5 {
+            &StocksGetQuoteQueryRequest {
                 symbol: "AAPL".to_string(),
                 precision: Some(2),
             },
@@ -2203,11 +2203,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_symbols(
-            &GetSymbolsQueryRequest5 {
+            &StocksGetSymbolsQueryRequest {
                 size: None,
                 mode: None,
                 r#type: None,
@@ -2311,11 +2311,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_insights(
-            &GetInsightsQueryRequest5 {
+            &StocksGetInsightsQueryRequest {
                 cursor: None,
                 size: None,
             },
@@ -2392,7 +2392,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client.stocks.stock_get_countries(None).await;
 }
 ```
@@ -2441,7 +2441,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_markets(
@@ -2513,7 +2513,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_market_status(
@@ -2585,7 +2585,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_trading_hours(
@@ -2675,7 +2675,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_market_holidays(
@@ -2751,7 +2751,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_stock_data(&"AAPL".to_string(), None)
@@ -2818,12 +2818,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_historical_ohlc(
             &"AAPL".to_string(),
-            &GetHistoricalOhlcQueryRequest5 {
+            &StocksGetHistoricalOhlcQueryRequest {
                 resolution: HistoricalDataResolution::Value86400,
                 start: 1797206400,
                 end: 1797552000,
@@ -2917,12 +2917,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_historical_ticks(
             &"AAPL".to_string(),
-            &GetHistoricalTicksQueryRequest5 {
+            &StocksGetHistoricalTicksQueryRequest {
                 start: 1797345000,
                 end: 1797345060,
                 cursor: None,
@@ -3026,11 +3026,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .commodities
         .get_quotes(
-            &GetQuotesQueryRequest5 {
+            &CommoditiesGetQuotesQueryRequest {
                 symbols: "GOLD,BRENT".to_string(),
                 precision: Some(2),
             },
@@ -3107,11 +3107,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .commodities
         .get_quote(
-            &GetQuoteQueryRequest5 {
+            &CommoditiesGetQuoteQueryRequest {
                 symbol: "GOLD".to_string(),
                 precision: Some(2),
             },
@@ -3188,11 +3188,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .commodities
         .get_symbols(
-            &GetSymbolsQueryRequest5 {
+            &CommoditiesGetSymbolsQueryRequest {
                 size: None,
                 mode: None,
                 r#type: None,
@@ -3296,11 +3296,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .commodities
         .get_insights(
-            &GetInsightsQueryRequest5 {
+            &CommoditiesGetInsightsQueryRequest {
                 cursor: None,
                 size: None,
             },
@@ -3377,7 +3377,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client.commodities.get_types(None).await;
 }
 ```
@@ -3426,12 +3426,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .commodities
         .get_historical_ohlc(
             &"GOLD".to_string(),
-            &GetHistoricalOhlcQueryRequest5 {
+            &CommoditiesGetHistoricalOhlcQueryRequest {
                 resolution: HistoricalDataResolution::Value86400,
                 start: 1797206400,
                 end: 1797552000,
@@ -3525,12 +3525,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .commodities
         .get_historical_ticks(
             &"GOLD".to_string(),
-            &GetHistoricalTicksQueryRequest5 {
+            &CommoditiesGetHistoricalTicksQueryRequest {
                 start: 1797345000,
                 end: 1797345060,
                 cursor: None,

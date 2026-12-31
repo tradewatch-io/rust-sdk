@@ -90,11 +90,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .crypto
         .get_quote(
-            &GetQuoteQueryRequest5 {
+            &CryptoGetQuoteQueryRequest {
                 symbol: "BTCUSD".to_string(),
                 precision: Some(2),
             },
