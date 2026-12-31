@@ -34,9 +34,12 @@ Want to test endpoints without writing code first? Use the [TradeWatch Interacti
 - Support channels: [https://tradewatch.io/docs/platform/support](https://tradewatch.io/docs/platform/support)
 
 ## Quick Start
-1. Create an API key in the [TradeWatch Dashboard](https://dash.tradewatch.io/register).
-2. Follow platform setup docs: [Getting started](https://tradewatch.io/docs/quickstart).
 
+1. [Create an API key](https://dash.tradewatch.io/register) and store it in the `TRADEWATCH_API_KEY` environment variable.
+2. Request a quote for `BTCUSD` and check the response before requesting historical data.
+3. For daily candles, use resolution `86400` and Unix seconds. The start is inclusive and the end is exclusive.
+
+[Try the request in API Explorer](https://dash.tradewatch.io/api-explorer) or [read the setup guide](https://tradewatch.io/docs/quickstart).
 
 ## Table of Contents
 
@@ -92,7 +95,7 @@ async fn main() {
         .crypto
         .get_quote(
             &GetQuoteQueryRequest5 {
-                symbol: "BTC-USD".to_string(),
+                symbol: "BTCUSD".to_string(),
                 precision: Some(2),
             },
             None,
@@ -194,6 +197,8 @@ let response = client.crypto.get_quote(
 | Method | Required Params | Summary | Description |
 | --- | --- | --- | --- |
 | [`convert(from, to)`](https://tradewatch.io/docs/api-reference/currencies/conversion) | from, to | Conversion | Convert one symbol to another |
+| [`get_historical_ohlc(symbol, resolution, start, end)`](https://tradewatch.io/docs/api-reference/currencies/get-historical-ohlc) | symbol, resolution, start, end | Get Historical Ohlc | Get historical OHLC candles for a symbol in a selected resolution and time range. |
+| [`get_historical_ticks(symbol, start, end)`](https://tradewatch.io/docs/api-reference/currencies/get-historical-ticks) | symbol, start, end | Get Historical Ticks | Get raw historical ticks for a symbol in a selected time range using cursor pagination. |
 | [`get_insights()`](https://tradewatch.io/docs/api-reference/currencies/get-insights) | - | Get Insights | Get recent currencies insights. |
 | [`get_quote(symbol)`](https://tradewatch.io/docs/api-reference/currencies/last-quote) | symbol | Last Quote | Get the last quote tick for the provided symbol. |
 | [`get_quotes(symbols)`](https://tradewatch.io/docs/api-reference/currencies/last-quotes) | symbols | Last Quotes | Get the last quote tick for the provided symbols. |
@@ -205,6 +210,8 @@ let response = client.crypto.get_quote(
 | --- | --- | --- | --- |
 | [`convert(from, to)`](https://tradewatch.io/docs/api-reference/crypto/conversion) | from, to | Conversion | Convert one symbol to another |
 | [`get_exchanges()`](https://tradewatch.io/docs/api-reference/crypto/available-exchanges) | - | Available Exchanges | Get list of available cryptocurrency exchanges |
+| [`get_historical_ohlc(symbol, resolution, start, end)`](https://tradewatch.io/docs/api-reference/crypto/get-historical-ohlc) | symbol, resolution, start, end | Get Historical Ohlc | Get historical OHLC candles for a symbol in a selected resolution and time range. |
+| [`get_historical_ticks(symbol, start, end)`](https://tradewatch.io/docs/api-reference/crypto/get-historical-ticks) | symbol, start, end | Get Historical Ticks | Get raw historical ticks for a symbol in a selected time range using cursor pagination. |
 | [`get_insights()`](https://tradewatch.io/docs/api-reference/crypto/get-insights) | - | Get Insights | Get recent crypto insights. |
 | [`get_quote(symbol)`](https://tradewatch.io/docs/api-reference/crypto/last-quote) | symbol | Last Quote | Get the last quote tick for the provided symbol. |
 | [`get_quotes(symbols)`](https://tradewatch.io/docs/api-reference/crypto/last-quotes) | symbols | Last Quotes | Get the last quote tick for the provided symbols. |
@@ -214,6 +221,8 @@ let response = client.crypto.get_quote(
 
 | Method | Required Params | Summary | Description |
 | --- | --- | --- | --- |
+| [`get_historical_ohlc(symbol, resolution, start, end)`](https://tradewatch.io/docs/api-reference/indices/get-historical-ohlc) | symbol, resolution, start, end | Get Historical Ohlc | Get historical OHLC candles for a symbol in a selected resolution and time range. |
+| [`get_historical_ticks(symbol, start, end)`](https://tradewatch.io/docs/api-reference/indices/get-historical-ticks) | symbol, start, end | Get Historical Ticks | Get raw historical ticks for a symbol in a selected time range using cursor pagination. |
 | [`get_insights()`](https://tradewatch.io/docs/api-reference/indices/get-insights) | - | Get Insights | Get recent indices insights. |
 | [`get_quote(symbol)`](https://tradewatch.io/docs/api-reference/indices/last-quote) | symbol | Last Quote | Get the last quote tick for the provided symbol. |
 | [`get_quotes(symbols)`](https://tradewatch.io/docs/api-reference/indices/last-quotes) | symbols | Last Quotes | Get the last quote tick for the provided symbols. |
@@ -240,6 +249,8 @@ let response = client.crypto.get_quote(
 
 | Method | Required Params | Summary | Description |
 | --- | --- | --- | --- |
+| [`get_historical_ohlc(symbol, resolution, start, end)`](https://tradewatch.io/docs/api-reference/commodities/get-historical-ohlc) | symbol, resolution, start, end | Get Historical Ohlc | Get historical OHLC candles for a symbol in a selected resolution and time range. |
+| [`get_historical_ticks(symbol, start, end)`](https://tradewatch.io/docs/api-reference/commodities/get-historical-ticks) | symbol, start, end | Get Historical Ticks | Get raw historical ticks for a symbol in a selected time range using cursor pagination. |
 | [`get_insights()`](https://tradewatch.io/docs/api-reference/commodities/get-insights) | - | Get Insights | Get recent commodities insights. |
 | [`get_quote(symbol)`](https://tradewatch.io/docs/api-reference/commodities/last-quote) | symbol | Last Quote | Get the last quote tick for the provided symbol. |
 | [`get_quotes(symbols)`](https://tradewatch.io/docs/api-reference/commodities/last-quotes) | symbols | Last Quotes | Get the last quote tick for the provided symbols. |

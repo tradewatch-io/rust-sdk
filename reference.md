@@ -221,8 +221,8 @@ async fn main() {
         .currencies
         .get_quotes(
             &GetQuotesQueryRequest5 {
-                symbols: "symbols".to_string(),
-                precision: None,
+                symbols: "EURUSD,GBPUSD".to_string(),
+                precision: Some(4),
             },
             None,
         )
@@ -302,7 +302,7 @@ async fn main() {
         .currencies
         .get_quote(
             &GetQuoteQueryRequest5 {
-                symbol: "EUR-USD".to_string(),
+                symbol: "EURUSD".to_string(),
                 precision: Some(4),
             },
             None,
@@ -532,6 +532,213 @@ async fn main() {
 </dl>
 </details>
 
+<details><summary><code>client.currencies.<a href="/src/api/resources/currencies/client.rs">get_historical_ohlc</a>(symbol: String, resolution: Option&lt;HistoricalDataResolution&gt;, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;) -> Result&lt;HistoricalOhlcResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .currencies
+        .get_historical_ohlc(
+            &"EURUSD".to_string(),
+            &GetHistoricalOhlcQueryRequest5 {
+                resolution: HistoricalDataResolution::Value86400,
+                start: 1797206400,
+                end: 1797552000,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.currencies.<a href="/src/api/resources/currencies/client.rs">get_historical_ticks</a>(symbol: String, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;, cursor: Option&lt;Option&lt;String&gt;&gt;, limit: Option&lt;Option&lt;i64&gt;&gt;) -> Result&lt;CursorPageTCustomizedHistoricalRawTick, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .currencies
+        .get_historical_ticks(
+            &"EURUSD".to_string(),
+            &GetHistoricalTicksQueryRequest5 {
+                start: 1797345000,
+                end: 1797345060,
+                cursor: None,
+                limit: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Option<String>` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Option<i64>` — The number of ticks per page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## crypto
 <details><summary><code>client.crypto.<a href="/src/api/resources/crypto/client.rs">convert</a>(from: String, to: String, amount: Option&lt;Option&lt;f64&gt;&gt;, precision: Option&lt;Option&lt;i64&gt;&gt;) -> Result&lt;CryptoConversion, ApiError&gt;</code></summary>
 <dl>
@@ -721,7 +928,7 @@ async fn main() {
         .crypto
         .get_quotes(
             &GetQuotesQueryRequest5 {
-                symbols: "BTC-USD,ETH-USD".to_string(),
+                symbols: "BTCUSD,SOLUSD".to_string(),
                 precision: Some(2),
             },
             None,
@@ -802,7 +1009,7 @@ async fn main() {
         .crypto
         .get_quote(
             &GetQuoteQueryRequest5 {
-                symbol: "BTC-USD".to_string(),
+                symbol: "BTCUSD".to_string(),
                 precision: Some(2),
             },
             None,
@@ -1032,6 +1239,213 @@ async fn main() {
 </dl>
 </details>
 
+<details><summary><code>client.crypto.<a href="/src/api/resources/crypto/client.rs">get_historical_ohlc</a>(symbol: String, resolution: Option&lt;HistoricalDataResolution&gt;, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;) -> Result&lt;HistoricalOhlcResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .crypto
+        .get_historical_ohlc(
+            &"BTCUSD".to_string(),
+            &GetHistoricalOhlcQueryRequest5 {
+                resolution: HistoricalDataResolution::Value86400,
+                start: 1797206400,
+                end: 1797552000,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.crypto.<a href="/src/api/resources/crypto/client.rs">get_historical_ticks</a>(symbol: String, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;, cursor: Option&lt;Option&lt;String&gt;&gt;, limit: Option&lt;Option&lt;i64&gt;&gt;) -> Result&lt;CursorPageTCustomizedHistoricalRawTick, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .crypto
+        .get_historical_ticks(
+            &"BTCUSD".to_string(),
+            &GetHistoricalTicksQueryRequest5 {
+                start: 1797345000,
+                end: 1797345060,
+                cursor: None,
+                limit: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Option<String>` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Option<i64>` — The number of ticks per page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## indices
 <details><summary><code>client.indices.<a href="/src/api/resources/indices/client.rs">get_quotes</a>(symbols: Option&lt;String&gt;, precision: Option&lt;Option&lt;i64&gt;&gt;) -> Result&lt;LastQuotes, ApiError&gt;</code></summary>
 <dl>
@@ -1073,8 +1487,8 @@ async fn main() {
         .indices
         .get_quotes(
             &GetQuotesQueryRequest5 {
-                symbols: "symbols".to_string(),
-                precision: None,
+                symbols: "SP500,NAS100".to_string(),
+                precision: Some(2),
             },
             None,
         )
@@ -1154,7 +1568,7 @@ async fn main() {
         .indices
         .get_quote(
             &GetQuoteQueryRequest5 {
-                symbol: "DJI".to_string(),
+                symbol: "SP500".to_string(),
                 precision: Some(2),
             },
             None,
@@ -1384,6 +1798,213 @@ async fn main() {
 </dl>
 </details>
 
+<details><summary><code>client.indices.<a href="/src/api/resources/indices/client.rs">get_historical_ohlc</a>(symbol: String, resolution: Option&lt;HistoricalDataResolution&gt;, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;) -> Result&lt;HistoricalOhlcResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .indices
+        .get_historical_ohlc(
+            &"SP500".to_string(),
+            &GetHistoricalOhlcQueryRequest5 {
+                resolution: HistoricalDataResolution::Value86400,
+                start: 1797206400,
+                end: 1797552000,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.indices.<a href="/src/api/resources/indices/client.rs">get_historical_ticks</a>(symbol: String, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;, cursor: Option&lt;Option&lt;String&gt;&gt;, limit: Option&lt;Option&lt;i64&gt;&gt;) -> Result&lt;CursorPageTCustomizedHistoricalRawTick, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .indices
+        .get_historical_ticks(
+            &"SP500".to_string(),
+            &GetHistoricalTicksQueryRequest5 {
+                start: 1797345000,
+                end: 1797345060,
+                cursor: None,
+                limit: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Option<String>` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Option<i64>` — The number of ticks per page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## stocks
 <details><summary><code>client.stocks.<a href="/src/api/resources/stocks/client.rs">get_quotes</a>(symbols: Option&lt;String&gt;, precision: Option&lt;Option&lt;i64&gt;&gt;) -> Result&lt;LastQuotes, ApiError&gt;</code></summary>
 <dl>
@@ -1425,8 +2046,8 @@ async fn main() {
         .stocks
         .get_quotes(
             &GetQuotesQueryRequest5 {
-                symbols: "symbols".to_string(),
-                precision: None,
+                symbols: "AAPL,MSFT".to_string(),
+                precision: Some(2),
             },
             None,
         )
@@ -1506,8 +2127,8 @@ async fn main() {
         .stocks
         .get_quote(
             &GetQuoteQueryRequest5 {
-                symbol: "symbol".to_string(),
-                precision: None,
+                symbol: "AAPL".to_string(),
+                precision: Some(2),
             },
             None,
         )
@@ -2060,8 +2681,8 @@ async fn main() {
         .get_market_holidays(
             &GetMarketHolidaysQueryRequest {
                 mic: Some("XNYS".to_string()),
-                start: NaiveDate::parse_from_str("2026-02-17", "%Y-%m-%d").unwrap(),
-                end: NaiveDate::parse_from_str("2026-02-24", "%Y-%m-%d").unwrap(),
+                start: NaiveDate::parse_from_str("2026-02-20", "%Y-%m-%d").unwrap(),
+                end: NaiveDate::parse_from_str("2026-02-27", "%Y-%m-%d").unwrap(),
             },
             None,
         )
@@ -2201,11 +2822,11 @@ async fn main() {
     client
         .stocks
         .get_historical_ohlc(
-            &"symbol".to_string(),
-            &GetHistoricalOhlcQueryRequest {
-                resolution: HistoricalDataResolution::Value5,
-                start: 1,
-                end: 1,
+            &"AAPL".to_string(),
+            &GetHistoricalOhlcQueryRequest5 {
+                resolution: HistoricalDataResolution::Value86400,
+                start: 1797206400,
+                end: 1797552000,
             },
             None,
         )
@@ -2300,10 +2921,10 @@ async fn main() {
     client
         .stocks
         .get_historical_ticks(
-            &"symbol".to_string(),
-            &GetHistoricalTicksQueryRequest {
-                start: 1,
-                end: 1,
+            &"AAPL".to_string(),
+            &GetHistoricalTicksQueryRequest5 {
+                start: 1797345000,
+                end: 1797345060,
                 cursor: None,
                 limit: None,
             },
@@ -2410,8 +3031,8 @@ async fn main() {
         .commodities
         .get_quotes(
             &GetQuotesQueryRequest5 {
-                symbols: "symbols".to_string(),
-                precision: None,
+                symbols: "GOLD,BRENT".to_string(),
+                precision: Some(2),
             },
             None,
         )
@@ -2760,6 +3381,213 @@ async fn main() {
     client.commodities.get_types(None).await;
 }
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.commodities.<a href="/src/api/resources/commodities/client.rs">get_historical_ohlc</a>(symbol: String, resolution: Option&lt;HistoricalDataResolution&gt;, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;) -> Result&lt;HistoricalOhlcResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .commodities
+        .get_historical_ohlc(
+            &"GOLD".to_string(),
+            &GetHistoricalOhlcQueryRequest5 {
+                resolution: HistoricalDataResolution::Value86400,
+                start: 1797206400,
+                end: 1797552000,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.commodities.<a href="/src/api/resources/commodities/client.rs">get_historical_ticks</a>(symbol: String, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;, cursor: Option&lt;Option&lt;String&gt;&gt;, limit: Option&lt;Option&lt;i64&gt;&gt;) -> Result&lt;CursorPageTCustomizedHistoricalRawTick, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .commodities
+        .get_historical_ticks(
+            &"GOLD".to_string(),
+            &GetHistoricalTicksQueryRequest5 {
+                start: 1797345000,
+                end: 1797345060,
+                cursor: None,
+                limit: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Option<String>` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Option<i64>` — The number of ticks per page.
+    
 </dd>
 </dl>
 </dd>

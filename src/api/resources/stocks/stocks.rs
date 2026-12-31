@@ -233,7 +233,7 @@ impl StocksClient {
     /// # Returns
     ///
     /// JSON response from the API
-    pub async fn get_historical_ohlc(&self, symbol: &String, request: &GetHistoricalOhlcQueryRequest, options: Option<RequestOptions>) -> Result<HistoricalOhlcResponse, ApiError> {
+    pub async fn get_historical_ohlc(&self, symbol: &String, request: &StocksGetHistoricalOhlcQueryRequest, options: Option<RequestOptions>) -> Result<HistoricalOhlcResponse, ApiError> {
         self.http_client.execute_request(
             Method::GET,
             &format!("stocks/{}/ohlc", symbol),
@@ -257,7 +257,7 @@ impl StocksClient {
     /// # Returns
     ///
     /// JSON response from the API
-    pub async fn get_historical_ticks(&self, symbol: &String, request: &GetHistoricalTicksQueryRequest, options: Option<RequestOptions>) -> Result<CursorPageTCustomizedHistoricalRawTick, ApiError> {
+    pub async fn get_historical_ticks(&self, symbol: &String, request: &StocksGetHistoricalTicksQueryRequest, options: Option<RequestOptions>) -> Result<CursorPageTCustomizedHistoricalRawTick, ApiError> {
         self.http_client.execute_request(
             Method::GET,
             &format!("stocks/{}/ticks", symbol),
