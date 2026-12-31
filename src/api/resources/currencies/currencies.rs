@@ -128,5 +128,52 @@ impl CurrenciesClient {
         ).await
     }
 
+    /// Get historical OHLC candles for a symbol in a selected resolution and time range.
+    ///
+    /// # Arguments
+    ///
+    /// * `resolution` - Resolution in seconds.
+    /// * `start` - Unix timestamp (inclusive).
+    /// * `end` - Unix timestamp (exclusive).
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    pub async fn get_historical_ohlc(&self, symbol: &String, request: &CurrenciesGetHistoricalOhlcQueryRequest, options: Option<RequestOptions>) -> Result<HistoricalOhlcResponse, ApiError> {
+        self.http_client.execute_request(
+            Method::GET,
+            &format!("currencies/{}/ohlc", symbol),
+            None,
+            QueryBuilder::new().serialize("resolution", Some(request.resolution.clone())).int("start", request.start.clone()).int("end", request.end.clone())
+            .build(),
+            options,
+        ).await
+    }
+
+    /// Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+    ///
+    /// # Arguments
+    ///
+    /// * `start` - Unix timestamp (inclusive).
+    /// * `end` - Unix timestamp (exclusive).
+    /// * `cursor` - Cursor for the next page
+    /// * `limit` - The number of ticks per page.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    pub async fn get_historical_ticks(&self, symbol: &String, request: &CurrenciesGetHistoricalTicksQueryRequest, options: Option<RequestOptions>) -> Result<CursorPageTCustomizedHistoricalRawTick, ApiError> {
+        self.http_client.execute_request(
+            Method::GET,
+            &format!("currencies/{}/ticks", symbol),
+            None,
+            QueryBuilder::new().int("start", request.start.clone()).int("end", request.end.clone()).string("cursor", request.cursor.clone()).int("limit", request.limit.clone())
+            .build(),
+            options,
+        ).await
+    }
+
 }
 

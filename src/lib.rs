@@ -13,7 +13,7 @@
 //!         api_key: Some("<value>".to_string()),
 //!         ..Default::default()
 //!     };
-//!     let client = ApiClient::new(config).expect("Failed to build client");
+//!     let client = APIClient::new(config).expect("Failed to build client");
 //!     client
 //!         .account
 //!         .get_usage(

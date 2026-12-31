@@ -35,7 +35,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .account
         .get_usage(
@@ -117,13 +117,13 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .currencies
         .convert(
             &"EUR".to_string(),
             &"USD".to_string(),
-            &ConvertQueryRequest2 {
+            &CurrenciesConvertQueryRequest {
                 amount: Some(1000.0),
                 precision: Some(2),
             },
@@ -216,13 +216,13 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .currencies
         .get_quotes(
-            &GetQuotesQueryRequest5 {
-                symbols: "symbols".to_string(),
-                precision: None,
+            &CurrenciesGetQuotesQueryRequest {
+                symbols: "EURUSD,GBPUSD".to_string(),
+                precision: Some(4),
             },
             None,
         )
@@ -297,12 +297,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .currencies
         .get_quote(
-            &GetQuoteQueryRequest5 {
-                symbol: "EUR-USD".to_string(),
+            &CurrenciesGetQuoteQueryRequest {
+                symbol: "EURUSD".to_string(),
                 precision: Some(4),
             },
             None,
@@ -378,11 +378,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .currencies
         .get_symbols(
-            &GetSymbolsQueryRequest5 {
+            &CurrenciesGetSymbolsQueryRequest {
                 size: None,
                 mode: None,
                 r#type: None,
@@ -486,11 +486,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .currencies
         .get_insights(
-            &GetInsightsQueryRequest5 {
+            &CurrenciesGetInsightsQueryRequest {
                 cursor: None,
                 size: None,
             },
@@ -521,6 +521,213 @@ async fn main() {
 <dd>
 
 **size:** `Option<i64>` — The number of items per page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.currencies.<a href="/src/api/resources/currencies/client.rs">get_historical_ohlc</a>(symbol: String, resolution: Option&lt;HistoricalDataResolution&gt;, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;) -> Result&lt;HistoricalOhlcResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = APIClient::new(config).expect("Failed to build client");
+    client
+        .currencies
+        .get_historical_ohlc(
+            &"EURUSD".to_string(),
+            &CurrenciesGetHistoricalOhlcQueryRequest {
+                resolution: HistoricalDataResolution::Value86400,
+                start: 1797206400,
+                end: 1797552000,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.currencies.<a href="/src/api/resources/currencies/client.rs">get_historical_ticks</a>(symbol: String, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;, cursor: Option&lt;Option&lt;String&gt;&gt;, limit: Option&lt;Option&lt;i64&gt;&gt;) -> Result&lt;CursorPageTCustomizedHistoricalRawTick, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = APIClient::new(config).expect("Failed to build client");
+    client
+        .currencies
+        .get_historical_ticks(
+            &"EURUSD".to_string(),
+            &CurrenciesGetHistoricalTicksQueryRequest {
+                start: 1797345000,
+                end: 1797345060,
+                cursor: None,
+                limit: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Option<String>` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Option<i64>` — The number of ticks per page.
     
 </dd>
 </dl>
@@ -568,13 +775,13 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .crypto
         .convert(
             &"from".to_string(),
             &"to".to_string(),
-            &ConvertQueryRequest2 {
+            &CryptoConvertQueryRequest {
                 amount: None,
                 precision: None,
             },
@@ -667,7 +874,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client.crypto.get_exchanges(None).await;
 }
 ```
@@ -716,12 +923,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .crypto
         .get_quotes(
-            &GetQuotesQueryRequest5 {
-                symbols: "BTC-USD,ETH-USD".to_string(),
+            &CryptoGetQuotesQueryRequest {
+                symbols: "BTCUSD,SOLUSD".to_string(),
                 precision: Some(2),
             },
             None,
@@ -797,12 +1004,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .crypto
         .get_quote(
-            &GetQuoteQueryRequest5 {
-                symbol: "BTC-USD".to_string(),
+            &CryptoGetQuoteQueryRequest {
+                symbol: "BTCUSD".to_string(),
                 precision: Some(2),
             },
             None,
@@ -878,11 +1085,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .crypto
         .get_symbols(
-            &GetSymbolsQueryRequest5 {
+            &CryptoGetSymbolsQueryRequest {
                 size: None,
                 mode: None,
                 r#type: None,
@@ -986,11 +1193,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .crypto
         .get_insights(
-            &GetInsightsQueryRequest5 {
+            &CryptoGetInsightsQueryRequest {
                 cursor: None,
                 size: None,
             },
@@ -1021,6 +1228,213 @@ async fn main() {
 <dd>
 
 **size:** `Option<i64>` — The number of items per page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.crypto.<a href="/src/api/resources/crypto/client.rs">get_historical_ohlc</a>(symbol: String, resolution: Option&lt;HistoricalDataResolution&gt;, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;) -> Result&lt;HistoricalOhlcResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = APIClient::new(config).expect("Failed to build client");
+    client
+        .crypto
+        .get_historical_ohlc(
+            &"BTCUSD".to_string(),
+            &CryptoGetHistoricalOhlcQueryRequest {
+                resolution: HistoricalDataResolution::Value86400,
+                start: 1797206400,
+                end: 1797552000,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.crypto.<a href="/src/api/resources/crypto/client.rs">get_historical_ticks</a>(symbol: String, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;, cursor: Option&lt;Option&lt;String&gt;&gt;, limit: Option&lt;Option&lt;i64&gt;&gt;) -> Result&lt;CursorPageTCustomizedHistoricalRawTick, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = APIClient::new(config).expect("Failed to build client");
+    client
+        .crypto
+        .get_historical_ticks(
+            &"BTCUSD".to_string(),
+            &CryptoGetHistoricalTicksQueryRequest {
+                start: 1797345000,
+                end: 1797345060,
+                cursor: None,
+                limit: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Option<String>` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Option<i64>` — The number of ticks per page.
     
 </dd>
 </dl>
@@ -1068,13 +1482,13 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .indices
         .get_quotes(
-            &GetQuotesQueryRequest5 {
-                symbols: "symbols".to_string(),
-                precision: None,
+            &IndicesGetQuotesQueryRequest {
+                symbols: "SP500,NAS100".to_string(),
+                precision: Some(2),
             },
             None,
         )
@@ -1149,12 +1563,12 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .indices
         .get_quote(
-            &GetQuoteQueryRequest5 {
-                symbol: "DJI".to_string(),
+            &IndicesGetQuoteQueryRequest {
+                symbol: "SP500".to_string(),
                 precision: Some(2),
             },
             None,
@@ -1230,11 +1644,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .indices
         .get_symbols(
-            &GetSymbolsQueryRequest5 {
+            &IndicesGetSymbolsQueryRequest {
                 size: None,
                 mode: None,
                 r#type: None,
@@ -1338,11 +1752,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .indices
         .get_insights(
-            &GetInsightsQueryRequest5 {
+            &IndicesGetInsightsQueryRequest {
                 cursor: None,
                 size: None,
             },
@@ -1373,6 +1787,213 @@ async fn main() {
 <dd>
 
 **size:** `Option<i64>` — The number of items per page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.indices.<a href="/src/api/resources/indices/client.rs">get_historical_ohlc</a>(symbol: String, resolution: Option&lt;HistoricalDataResolution&gt;, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;) -> Result&lt;HistoricalOhlcResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = APIClient::new(config).expect("Failed to build client");
+    client
+        .indices
+        .get_historical_ohlc(
+            &"SP500".to_string(),
+            &IndicesGetHistoricalOhlcQueryRequest {
+                resolution: HistoricalDataResolution::Value86400,
+                start: 1797206400,
+                end: 1797552000,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.indices.<a href="/src/api/resources/indices/client.rs">get_historical_ticks</a>(symbol: String, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;, cursor: Option&lt;Option&lt;String&gt;&gt;, limit: Option&lt;Option&lt;i64&gt;&gt;) -> Result&lt;CursorPageTCustomizedHistoricalRawTick, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = APIClient::new(config).expect("Failed to build client");
+    client
+        .indices
+        .get_historical_ticks(
+            &"SP500".to_string(),
+            &IndicesGetHistoricalTicksQueryRequest {
+                start: 1797345000,
+                end: 1797345060,
+                cursor: None,
+                limit: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Option<String>` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Option<i64>` — The number of ticks per page.
     
 </dd>
 </dl>
@@ -1420,13 +2041,13 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_quotes(
-            &GetQuotesQueryRequest5 {
-                symbols: "symbols".to_string(),
-                precision: None,
+            &StocksGetQuotesQueryRequest {
+                symbols: "AAPL,MSFT".to_string(),
+                precision: Some(2),
             },
             None,
         )
@@ -1501,13 +2122,13 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_quote(
-            &GetQuoteQueryRequest5 {
-                symbol: "symbol".to_string(),
-                precision: None,
+            &StocksGetQuoteQueryRequest {
+                symbol: "AAPL".to_string(),
+                precision: Some(2),
             },
             None,
         )
@@ -1582,11 +2203,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_symbols(
-            &GetSymbolsQueryRequest5 {
+            &StocksGetSymbolsQueryRequest {
                 size: None,
                 mode: None,
                 r#type: None,
@@ -1690,11 +2311,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_insights(
-            &GetInsightsQueryRequest5 {
+            &StocksGetInsightsQueryRequest {
                 cursor: None,
                 size: None,
             },
@@ -1771,7 +2392,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client.stocks.stock_get_countries(None).await;
 }
 ```
@@ -1820,7 +2441,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_markets(
@@ -1892,7 +2513,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_market_status(
@@ -1964,7 +2585,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_trading_hours(
@@ -2054,14 +2675,14 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_market_holidays(
             &GetMarketHolidaysQueryRequest {
                 mic: Some("XNYS".to_string()),
-                start: NaiveDate::parse_from_str("2026-02-17", "%Y-%m-%d").unwrap(),
-                end: NaiveDate::parse_from_str("2026-02-24", "%Y-%m-%d").unwrap(),
+                start: NaiveDate::parse_from_str("2026-02-20", "%Y-%m-%d").unwrap(),
+                end: NaiveDate::parse_from_str("2026-02-27", "%Y-%m-%d").unwrap(),
             },
             None,
         )
@@ -2130,7 +2751,7 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_stock_data(&"AAPL".to_string(), None)
@@ -2197,15 +2818,15 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_historical_ohlc(
-            &"symbol".to_string(),
-            &GetHistoricalOhlcQueryRequest {
-                resolution: HistoricalDataResolution::Value5,
-                start: 1,
-                end: 1,
+            &"AAPL".to_string(),
+            &StocksGetHistoricalOhlcQueryRequest {
+                resolution: HistoricalDataResolution::Value86400,
+                start: 1797206400,
+                end: 1797552000,
             },
             None,
         )
@@ -2296,14 +2917,14 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .stocks
         .get_historical_ticks(
-            &"symbol".to_string(),
-            &GetHistoricalTicksQueryRequest {
-                start: 1,
-                end: 1,
+            &"AAPL".to_string(),
+            &StocksGetHistoricalTicksQueryRequest {
+                start: 1797345000,
+                end: 1797345060,
                 cursor: None,
                 limit: None,
             },
@@ -2405,13 +3026,13 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .commodities
         .get_quotes(
-            &GetQuotesQueryRequest5 {
-                symbols: "symbols".to_string(),
-                precision: None,
+            &CommoditiesGetQuotesQueryRequest {
+                symbols: "GOLD,BRENT".to_string(),
+                precision: Some(2),
             },
             None,
         )
@@ -2486,11 +3107,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .commodities
         .get_quote(
-            &GetQuoteQueryRequest5 {
+            &CommoditiesGetQuoteQueryRequest {
                 symbol: "GOLD".to_string(),
                 precision: Some(2),
             },
@@ -2567,11 +3188,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .commodities
         .get_symbols(
-            &GetSymbolsQueryRequest5 {
+            &CommoditiesGetSymbolsQueryRequest {
                 size: None,
                 mode: None,
                 r#type: None,
@@ -2675,11 +3296,11 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client
         .commodities
         .get_insights(
-            &GetInsightsQueryRequest5 {
+            &CommoditiesGetInsightsQueryRequest {
                 cursor: None,
                 size: None,
             },
@@ -2756,10 +3377,217 @@ async fn main() {
         api_key: Some("<value>".to_string()),
         ..Default::default()
     };
-    let client = ApiClient::new(config).expect("Failed to build client");
+    let client = APIClient::new(config).expect("Failed to build client");
     client.commodities.get_types(None).await;
 }
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.commodities.<a href="/src/api/resources/commodities/client.rs">get_historical_ohlc</a>(symbol: String, resolution: Option&lt;HistoricalDataResolution&gt;, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;) -> Result&lt;HistoricalOhlcResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = APIClient::new(config).expect("Failed to build client");
+    client
+        .commodities
+        .get_historical_ohlc(
+            &"GOLD".to_string(),
+            &CommoditiesGetHistoricalOhlcQueryRequest {
+                resolution: HistoricalDataResolution::Value86400,
+                start: 1797206400,
+                end: 1797552000,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.commodities.<a href="/src/api/resources/commodities/client.rs">get_historical_ticks</a>(symbol: String, start: Option&lt;i64&gt;, end: Option&lt;i64&gt;, cursor: Option&lt;Option&lt;String&gt;&gt;, limit: Option&lt;Option&lt;i64&gt;&gt;) -> Result&lt;CursorPageTCustomizedHistoricalRawTick, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use tradewatch_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        api_key: Some("<value>".to_string()),
+        ..Default::default()
+    };
+    let client = APIClient::new(config).expect("Failed to build client");
+    client
+        .commodities
+        .get_historical_ticks(
+            &"GOLD".to_string(),
+            &CommoditiesGetHistoricalTicksQueryRequest {
+                start: 1797345000,
+                end: 1797345060,
+                cursor: None,
+                limit: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `i64` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `i64` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Option<String>` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Option<i64>` — The number of ticks per page.
+    
 </dd>
 </dl>
 </dd>
